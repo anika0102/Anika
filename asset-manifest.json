@@ -1,29 +1,35 @@
 {
   "files": {
-    "main.css": "/Anika/static/css/main.4a9568fb.css",
-    "main.js": "/Anika/static/js/main.e9824395.js",
-    "static/js/453.0b1bca98.chunk.js": "/Anika/static/js/453.0b1bca98.chunk.js",
-    "static/media/anika.jpg": "/Anika/static/media/anika.2328b291e74faaf6cf95.jpg",
+    "main.css": "/Anika/static/css/main.db40ea5d.css",
+    "main.js": "/Anika/static/js/main.e1ddb519.js",
+    "static/js/453.2635129e.chunk.js": "/Anika/static/js/453.2635129e.chunk.js",
     "static/media/mock06.png": "/Anika/static/media/mock06.80dc3ce5fde91e2644d6.png",
     "static/media/mock13.jpeg": "/Anika/static/media/mock13.db0ae1fd9fa9f060f051.jpeg",
     "static/media/mock10.png": "/Anika/static/media/mock10.851c8d4dde0d4bf9e942.png",
     "static/media/mock09.png": "/Anika/static/media/mock09.10b8b15dde09a81622e3.png",
     "static/media/mock05.png": "/Anika/static/media/mock05.57c353bcd66828104006.png",
-    "static/media/bg-light.png": "/Anika/static/media/bg-light.bac0efb485244a522981.png",
     "static/media/mock08.png": "/Anika/static/media/mock08.c3cb47860ba1c7e30086.png",
-    "static/media/bg-dark.png": "/Anika/static/media/bg-dark.f420c6b8458af72de935.png",
     "static/media/mock15.png": "/Anika/static/media/mock15.9b82562b16300e86279a.png",
+    "static/media/1.jpg": "/Anika/static/media/1.e25bdb864933861fc987.jpg",
     "static/media/mock14.jpeg": "/Anika/static/media/mock14.e37c9f082039c79cc1ba.jpeg",
+    "static/media/la-tech-week-2026.jpg": "/Anika/static/media/la-tech-week-2026.4d388a91607aa0880dd6.jpg",
+    "static/media/anika-portrait.jpg": "/Anika/static/media/anika-portrait.7ff96dc4ee4b22078cc0.jpg",
     "static/media/mock12.jpeg": "/Anika/static/media/mock12.bce2a91d1f19608c7c45.jpeg",
     "static/media/mock11.jpeg": "/Anika/static/media/mock11.bf1a47cc7e094304bf44.jpeg",
+    "static/media/athenahacks-2026.jpg": "/Anika/static/media/athenahacks-2026.0f0b24137aa54ab7b924.jpg",
+    "static/media/imogul.png": "/Anika/static/media/imogul.15ee9adf88e4de6161eb.png",
     "static/media/mock07.png": "/Anika/static/media/mock07.352444b180b648fea8ac.png",
+    "static/media/zariya.jpg": "/Anika/static/media/zariya.91733e17af94a9882e23.jpg",
+    "static/media/highradius.png": "/Anika/static/media/highradius.a370efaa1fcdae900f8e.png",
+    "static/media/usc-viterbi.png": "/Anika/static/media/usc-viterbi.4ea4e93b72dfb7ad1863.png",
+    "static/media/presaige.png": "/Anika/static/media/presaige.06a7492bab255093b8bc.png",
     "index.html": "/Anika/index.html",
-    "main.4a9568fb.css.map": "/Anika/static/css/main.4a9568fb.css.map",
-    "main.e9824395.js.map": "/Anika/static/js/main.e9824395.js.map",
-    "453.0b1bca98.chunk.js.map": "/Anika/static/js/453.0b1bca98.chunk.js.map"
+    "main.db40ea5d.css.map": "/Anika/static/css/main.db40ea5d.css.map",
+    "main.e1ddb519.js.map": "/Anika/static/js/main.e1ddb519.js.map",
+    "453.2635129e.chunk.js.map": "/Anika/static/js/453.2635129e.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.4a9568fb.css",
-    "static/js/main.e9824395.js"
+    "static/css/main.db40ea5d.css",
+    "static/js/main.e1ddb519.js"
   ]
 }

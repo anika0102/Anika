@@ -1,12 +1,7 @@
 {
   "short_name": "AV",
-  "name": "Anika Verma Portfolio",
+  "name": "Anika Verma \u00b7 Software & ML Engineer",
   "icons": [
-    {
-      "src": "av-icon.png",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/png"
-    },
     {
       "src": "logo192.png",
       "type": "image/png",
@@ -20,6 +15,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#09090c",
+  "background_color": "#09090c"
 }
