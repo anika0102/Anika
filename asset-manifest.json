@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/Anika/static/css/main.db40ea5d.css",
-    "main.js": "/Anika/static/js/main.e1ddb519.js",
+    "main.js": "/Anika/static/js/main.d5e80df4.js",
     "static/js/453.2635129e.chunk.js": "/Anika/static/js/453.2635129e.chunk.js",
     "static/media/mock06.png": "/Anika/static/media/mock06.80dc3ce5fde91e2644d6.png",
     "static/media/mock13.jpeg": "/Anika/static/media/mock13.db0ae1fd9fa9f060f051.jpeg",
@@ -25,11 +25,11 @@
     "static/media/presaige.png": "/Anika/static/media/presaige.06a7492bab255093b8bc.png",
     "index.html": "/Anika/index.html",
     "main.db40ea5d.css.map": "/Anika/static/css/main.db40ea5d.css.map",
-    "main.e1ddb519.js.map": "/Anika/static/js/main.e1ddb519.js.map",
+    "main.d5e80df4.js.map": "/Anika/static/js/main.d5e80df4.js.map",
     "453.2635129e.chunk.js.map": "/Anika/static/js/453.2635129e.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.db40ea5d.css",
-    "static/js/main.e1ddb519.js"
+    "static/js/main.d5e80df4.js"
   ]
 }
