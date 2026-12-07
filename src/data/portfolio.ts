@@ -32,7 +32,7 @@ export const links = {
 // Visitor stats (private dashboard, nothing shown on the site).
 // Put your GoatCounter code here, e.g. "anika0102" for anika0102.goatcounter.com. Empty = off.
 export const analytics = {
-  goatcounter: "",
+  goatcounter: "anika0102",
 };
 
 export const navItems: [string, string][] = [
