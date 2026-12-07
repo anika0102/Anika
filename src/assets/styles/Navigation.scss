@@ -1,0 +1,249 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  padding: 14px 20px;
+  transition: padding 0.35s var(--ease);
+
+  &.is-scrolled {
+    padding-top: 10px;
+  }
+}
+
+.nav-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  height: 56px;
+  padding: 0 10px 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+
+  .is-scrolled &,
+  .is-open & {
+    background: rgba(var(--bg-rgb), 0.72);
+    border-color: var(--line);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.nav-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.nav-name span {
+  color: var(--dim);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2px;
+
+  a {
+    position: relative;
+    padding: 7px 12px;
+    font-size: 14px;
+    white-space: nowrap;
+    color: var(--muted);
+    border-radius: 8px;
+    transition: color 0.2s, background-color 0.2s;
+
+    &:hover {
+      color: var(--text);
+      background: rgba(var(--fg-rgb), 0.05);
+    }
+
+    &.active {
+      color: var(--text);
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 1px;
+        width: 4px;
+        height: 4px;
+        margin-left: -2px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+    }
+  }
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 8px 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  color: var(--muted);
+  font-size: 13px;
+  transition: border-color 0.2s, color 0.2s;
+
+  span {
+    margin-right: 4px;
+  }
+
+  &:hover {
+    color: var(--text);
+    border-color: rgba(var(--fg-rgb), 0.3);
+  }
+}
+
+.nav-burger {
+  display: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line-2);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  span {
+    width: 14px;
+    height: 1.5px;
+    background: var(--text);
+    transition: transform 0.3s var(--ease);
+  }
+
+  .is-open & span:first-child {
+    transform: translateY(3.25px) rotate(45deg);
+  }
+
+  .is-open & span:last-child {
+    transform: translateY(-3.25px) rotate(-45deg);
+  }
+}
+
+.nav-nova {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px 0 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font: 500 13px/1 var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+
+  .nova-face {
+    --s: 24px;
+  }
+
+  .short {
+    display: none;
+  }
+
+  &:hover {
+    background: var(--accent-2);
+    transform: translateY(-1px);
+  }
+}
+
+@media (max-width: 1240px) {
+  .nav-search span {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .nav-burger {
+    display: inline-flex;
+  }
+
+  .nav-search {
+    display: none;
+  }
+
+  .nav-inner {
+    flex-wrap: wrap;
+    row-gap: 0;
+    height: auto;
+    min-height: 56px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s var(--ease);
+
+    a {
+      padding: 12px 6px;
+      font-size: 16px;
+      border-top: 1px solid var(--line);
+      border-radius: 0;
+
+      &.active::after {
+        left: auto;
+        right: 8px;
+        top: 50%;
+        bottom: auto;
+        margin-top: -2px;
+      }
+    }
+  }
+
+  .is-open .nav-links {
+    max-height: 420px;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav-nova {
+    padding-right: 12px;
+
+    .long {
+      display: none;
+    }
+
+    .short {
+      display: inline;
+    }
+  }
+}

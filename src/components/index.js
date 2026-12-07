@@ -1,8 +1,11 @@
 export { default as Navigation } from "./Navigation";
+export { default as CommandPalette } from "./CommandPalette";
 export { default as Footer } from "./Footer";
 export { default as Main } from "./Main";
-export { default as Expertise } from "./Expertise";
+export { default as TrainingLab } from "./TrainingLab";
 export { default as Timeline } from "./Timeline";
 export { default as Project } from "./Project";
 export { default as ExtraCurricular } from "./Extracurricular";
 export { default as Contact } from "./Contact";
+export { Lenses } from "./Extracurricular";
+export { default as AvatarChat } from "./AvatarChat";

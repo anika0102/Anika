@@ -1,15 +1,72 @@
-footer {
-    text-align: center;
-    padding-top: 50px;
-    padding-bottom: 50px;
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 32px;
+  margin-top: 64px;
+}
 
-    svg {
-        width: 1.1em !important;
-        height: 1.1em !important;
-        margin-right: 10px;
-    }
+.footer-note {
+  margin: 0 auto 26px;
+  padding-bottom: 26px;
+  border-bottom: 1px dashed var(--line);
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.45;
+  color: var(--muted);
 
-    p {
-        font-size: 0.8em;
+  a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: rgba(var(--accent-rgb), 0.6);
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: var(--accent);
     }
+  }
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--dim);
+
+  a {
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+}
+
+.footer-mid {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+.footer-right {
+  display: inline-flex;
+  gap: 20px;
+}
+
+@media (max-width: 760px) {
+  .footer {
+    padding-bottom: 96px; // room for the floating chat avatar
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

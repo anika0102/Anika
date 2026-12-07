@@ -1,159 +1,92 @@
 import React, { useEffect, useState } from "react";
-import AppBar from "@mui/material/AppBar";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import CssBaseline from "@mui/material/CssBaseline";
-import Divider from "@mui/material/Divider";
-import Drawer from "@mui/material/Drawer";
-import IconButton from "@mui/material/IconButton";
-import List from "@mui/material/List";
-import ListIcon from "@mui/icons-material/List";
-import ListItem from "@mui/material/ListItem";
-import ListItemButton from "@mui/material/ListItemButton";
-import ListItemText from "@mui/material/ListItemText";
-import MenuIcon from "@mui/icons-material/Menu";
-import Toolbar from "@mui/material/Toolbar";
+import { navItems } from "../data/portfolio";
+import { NovaFace, NOVA_OPEN } from "./AvatarChat";
+import "../assets/styles/Navigation.scss";
 
-const drawerWidth = 240;
-const navItems = [
-  ["About Me", "aboutme"],
-  ["Experience", "history"],
-  ["Projects", "projects"],
-  ["Extracurricular", "extracurriculars"],
-  ["Contact", "contact"],
-];
+type Props = { onOpenPalette: () => void };
 
-function Navigation({ parentToChild, modeChange }: any) {
-  // mode / modeChange are still accepted but not used visually now
-  const { mode } = parentToChild || {};
+const isMac =
+  typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-  const [mobileOpen, setMobileOpen] = useState<boolean>(false);
-  const [scrolled, setScrolled] = useState<boolean>(false);
-
-  const handleDrawerToggle = () => {
-    setMobileOpen((prevState) => !prevState);
-  };
+function Navigation({ onOpenPalette }: Props) {
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const navbar = document.getElementById("navigation");
-      if (navbar) {
-        const scrolledNow = window.scrollY > navbar.clientHeight;
-        setScrolled(scrolledNow);
-      }
-    };
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    // highlight the section currently in the middle of the viewport
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id);
+        }),
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    ["top", ...navItems.map(([, id]) => id)].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      io.disconnect();
+    };
   }, []);
 
-  const scrollToSection = (section: string) => {
-    const target = document.getElementById(section);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth" });
-    } else {
-      console.error(`Element with id "${section}" not found`);
-    }
-  };
-
-  const drawer = (
-    <Box
-      className="navigation-bar-responsive"
-      onClick={handleDrawerToggle}
-      sx={{ textAlign: "center" }}
-    >
-      <p className="mobile-menu-top">
-        <ListIcon />
-        Menu
-      </p>
-      <Divider />
-      <List>
-        {navItems.map((item) => (
-          <ListItem key={item[0]} disablePadding>
-            <ListItemButton
-              sx={{ textAlign: "center" }}
-              onClick={() => scrollToSection(item[1])}
-            >
-              <ListItemText primary={item[0]} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
-    </Box>
-  );
+  const close = () => setOpen(false);
 
   return (
-    <Box sx={{ display: "flex" }}>
-      <CssBaseline />
-      <AppBar
-        component="nav"
-        id="navigation"
-        className={`navbar-fixed-top${scrolled ? " scrolled" : ""}`}
-      >
-        <Toolbar className="navigation-bar">
-          {/* LEFT: mobile menu + AV brand */}
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              flexGrow: 1,
-              gap: 1,
+    <header className={`nav${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
+      <div className="nav-inner">
+        <a href="#top" className="nav-brand" onClick={close} aria-label="Back to top">
+          <span className="nav-mark">AV</span>
+          <span className="nav-name">
+            anika<span>.verma</span>
+          </span>
+        </a>
+
+        <nav className="nav-links" aria-label="Primary">
+          {navItems.map(([label, id]) => (
+            <a key={id} href={`#${id}`} className={active === id ? "active" : ""} onClick={close}>
+              {label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="nav-actions">
+          <button className="nav-search" onClick={onOpenPalette} aria-label="Open command menu">
+            <span>Search</span>
+            <kbd>{isMac ? "⌘" : "Ctrl"}</kbd>
+            <kbd>K</kbd>
+          </button>
+          <button
+            type="button"
+            className="nav-nova"
+            onClick={() => {
+              close();
+              window.dispatchEvent(new Event(NOVA_OPEN));
             }}
           >
-            {/* Mobile menu button */}
-            <IconButton
-              color="inherit"
-              aria-label="open drawer"
-              edge="start"
-              onClick={handleDrawerToggle}
-              sx={{ mr: 1, display: { sm: "none" } }}
-            >
-              <MenuIcon />
-            </IconButton>
-
-            {/* AV brand */}
-            <div className="nav-brand">
-              {/* <div className="nav-brand-logo">AV</div> */}
-              <span className="nav-brand-text">AnikaVerse</span>
-            </div>
-          </Box>
-
-          {/* RIGHT: nav links (desktop) */}
-          <Box sx={{ display: { xs: "none", sm: "block" } }}>
-            {navItems.map((item) => (
-              <Button
-                key={item[0]}
-                onClick={() => scrollToSection(item[1])}
-                sx={{ color: "#fff" }}
-              >
-                {item[0]}
-              </Button>
-            ))}
-          </Box>
-        </Toolbar>
-      </AppBar>
-
-      {/* Mobile drawer */}
-      <nav>
-        <Drawer
-          variant="temporary"
-          open={mobileOpen}
-          onClose={handleDrawerToggle}
-          ModalProps={{
-            keepMounted: true,
-          }}
-          sx={{
-            display: { xs: "block", sm: "none" },
-            "& .MuiDrawer-paper": {
-              boxSizing: "border-box",
-              width: drawerWidth,
-            },
-          }}
-        >
-          {drawer}
-        </Drawer>
-      </nav>
-    </Box>
+            <NovaFace />
+            <span className="long">Talk to my agent Nova</span>
+            <span className="short">Ask Nova</span>
+          </button>
+          <button
+            className="nav-burger"
+            onClick={() => setOpen((o) => !o)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+          >
+            <span />
+            <span />
+          </button>
+        </div>
+      </div>
+    </header>
   );
 }
 

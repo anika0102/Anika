@@ -1,238 +1,149 @@
-import React from "react";
-import mock01 from '../assets/images/mock01.png';
-import mock02 from '../assets/images/mock02.png';
-import mock03 from '../assets/images/mock03.png';
-import mock04 from '../assets/images/mock04.png';
-import mock05 from '../assets/images/mock05.png';
-import mock06 from '../assets/images/mock06.png';
-import mock07 from '../assets/images/mock07.png';
-import mock08 from '../assets/images/mock08.png';
-import mock09 from '../assets/images/mock09.png';
-import mock10 from '../assets/images/mock10.png';
-import '../assets/styles/Project.scss';
+import React, { useMemo, useState } from "react";
+import { links, projects, ProjectCategory } from "../data/portfolio";
+import "../assets/styles/Project.scss";
+
+// decorative contribution grid for the GitHub card (deterministic, so it never flickers)
+const CELLS = Array.from({ length: 7 * 34 }, (_, i) => {
+  const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+  const r = x - Math.floor(x);
+  return r < 0.38 ? 0 : r < 0.62 ? 1 : r < 0.8 ? 2 : r < 0.93 ? 3 : 4;
+});
+
+const FILTERS: { key: "all" | ProjectCategory; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "ml", label: "Machine learning" },
+  { key: "systems", label: "Systems" },
+  { key: "web", label: "Full-stack" },
+];
 
 function Project() {
+  const [filter, setFilter] = useState<"all" | ProjectCategory>("all");
+
+  const list = useMemo(
+    () =>
+      projects
+        .map((p, i) => ({ ...p, n: i + 1 }))
+        .filter((p) => filter === "all" || p.categories.includes(filter)),
+    [filter]
+  );
+
   return (
-    <div className="projects-container" id="projects">
-      <h1>Projects</h1>
+    <section className="section projects" id="projects" aria-labelledby="projects-title">
+      <div className="wrap">
+        <div className="section-head split reveal">
+          <div className="section-head" style={{ margin: 0 }}>
+            <span className="eyebrow"><span className="idx">04</span> Projects</span>
+            <h2 className="section-title" id="projects-title">
+              Selected <span className="serif accent">work.</span>
+            </h2>
+          </div>
 
-      <div className="projects-grid">
-
-        {/* ========== X-GastroAI ========== */}
-        <div className="project">
-          <a
-            href="https://github.com/anika0102/X-GastroAI"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src={mock10}
-              className="zoom"
-              alt="thumbnail"
-              style={{
-                width: "360px",
-                height: "200px",
-                objectFit: "cover",
-                backgroundColor: "#0f172a",
-                borderRadius: "2px",
-                display: "block",
-                margin: "0 auto",
-              }}
-            />
-          </a>
-
-          <a
-            href="https://github.com/anika0102/X-GastroAI"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-link-title"
-          >
-            <h2>X-GastroAI - Explainable Gastric Cancer Detection</h2>
-          </a>
-
-          <p>
-            Fine-tuned a ResNet-50 CNN on the GasHisDB160 histopathology dataset using
-            transfer learning and Cross-Entropy loss with the Adam optimizer, achieving
-            97.6% accuracy, 98% precision, and 97% F1-score in cancer tissue classification.
-            Integrated Grad-CAM explainability into the development pipeline to visualize
-            model attention on pathological regions, enhancing interpretability and clinical
-            trust, deployed results via an interactive Streamlit UI for real-time inference
-            visualization.
-          </p>
+          <div className="filters" role="tablist" aria-label="Filter projects">
+            {FILTERS.map((f) => {
+              const count =
+                f.key === "all" ? projects.length : projects.filter((p) => p.categories.includes(f.key as ProjectCategory)).length;
+              return (
+                <button
+                  key={f.key}
+                  role="tab"
+                  aria-selected={filter === f.key}
+                  className={filter === f.key ? "active" : ""}
+                  onClick={() => setFilter(f.key)}
+                >
+                  {f.label}
+                  <span>{count}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* ========== Modified PostgreSQL B-Tree ========== */}
-        <div className="project">
+        <div className="projects-grid reveal" data-delay="1">
+          {list.map((p) => {
+            const primary = p.links[0]?.href;
+            return (
+              <article
+                className="project-card card spot tilt"
+                key={p.title}
+              >
+                <a className="project-media" href={primary} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+                  <img src={p.image} alt={p.imageAlt} loading="lazy" />
+                  <span className="project-badges">
+                    {p.winner && <span className="project-winner">🏆 Winner</span>}
+                    <span className="project-num">P/{String(p.n).padStart(2, "0")}</span>
+                  </span>
+                </a>
+
+                <div className="project-body">
+                  <span className="project-kind">{p.kind}</span>
+                  <h3>
+                    <a href={primary} target="_blank" rel="noopener noreferrer">
+                      {p.title}
+                      <span className="ext">↗</span>
+                    </a>
+                  </h3>
+                  <p className="project-hook">{p.hook}</p>
+                  <ul className="project-bullets">
+                    {p.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+
+                  {p.metrics.length > 0 && (
+                    <div className="project-metrics">
+                      {p.metrics.map((m) => (
+                        <div key={m.label}>
+                          <strong>{m.value}</strong>
+                          <span>{m.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="project-foot">
+                    <div className="tags">
+                      {p.tags.map((t) => (
+                        <span className="tag" key={t}>{t}</span>
+                      ))}
+                    </div>
+                    <div className="project-links">
+                      {p.links.map((l) => (
+                        <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
+                          {l.label} ↗
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+
+          {/* closes the last row so the grid always ends flush */}
           <a
-            href="https://github.com/anika0102/Modified-PostgreSQL-17.4-B-Tree-index-internals-"
+            className="project-more card spot tilt"
+            href={links.github}
             target="_blank"
             rel="noopener noreferrer"
+            style={{ "--s3": (3 - (list.length % 3)) % 3 || 3, "--s2": (2 - (list.length % 2)) % 2 || 2 } as React.CSSProperties}
           >
-            <img
-              src={mock09}
-              className="zoom"
-              alt="thumbnail"
-              style={{
-                width: "360px",
-                height: "200px",
-                objectFit: "cover",
-                backgroundColor: "#0f172a",
-                borderRadius: "2px",
-                display: "block",
-                margin: "0 auto",
-              }}
-            />
+            <span className="contrib" aria-hidden="true">
+              {CELLS.map((l, i) => (
+                <i key={i} className={`l${l}`} />
+              ))}
+            </span>
+            <span className="project-kind">More on GitHub</span>
+            <h3>
+              Code, experiments &amp; <span className="serif accent">side quests.</span>
+            </h3>
+            <p className="project-more-text">
+              The source behind these projects, plus coursework, research code and hackathon builds.
+            </p>
+            <span className="project-more-link">github.com/anika0102 ↗</span>
           </a>
-          <a
-            href="https://github.com/anika0102/Modified-PostgreSQL-17.4-B-Tree-index-internals-"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-link-title"
-          >
-            <h2>Modified PostgreSQL B-Tree index internals</h2>
-          </a>
-          <p>
-            Enhanced PostgreSQL’s B-Tree indexing mechanism by modifying core source code to
-            optimize query traversal and latency performance for large-scale analytical
-            workloads. Achieved 15% reduction in query latency and significantly improved
-            index scan throughput and scalability, aligning with AWS database performance
-            optimization best practices.
-          </p>
         </div>
-
-        {/* ========== Echoes ========== */}
-        <div className="project">
-          <a
-            href="https://github.com/anika0102/HackSC-2025-Echoes"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src={mock08}
-              className="zoom"
-              alt="thumbnail"
-              style={{
-                width: "360px",
-                height: "200px",
-                objectFit: "cover",
-                backgroundColor: "#0f172a",
-                borderRadius: "2px",
-                display: "block",
-                margin: "0 auto",
-              }}
-            />
-          </a>
-
-          <a
-            href="https://github.com/anika0102/HackSC-2025-Echoes"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-link-title"
-          >
-            <h2>Echoes</h2>
-          </a>
-
-          <p>
-            Award-winning hackathon project revolutionizing speech therapy gaps for patients
-            with autism and post-stroke challenges. Developed an AI-driven lip-reading
-            assistant integrated AV-HuBERT for speech decoding and DeepFace for emotion
-            tracking. Fine-tuned HuBERT on a 20-word vocabulary, achieving {"\u003c"}300 ms
-            inference latency and 90% emotion detection accuracy. Implemented camera stream
-            analysis with automated SMTP real time-based report generation for instant
-            clinician feedback.
-          </p>
-
-          <p style={{ marginTop: 8 }}>
-            <a
-              href="https://devpost.com/software/echoes-6vy41q"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                color: "var(--accent)",
-                textDecoration: "underline",
-                textUnderlineOffset: "3px",
-              }}
-            >
-              Live demo
-            </a>
-          </p>
-        </div>
-
-        {/* ========== SeeBeyond ========== */}
-        <div className="project">
-          <a
-            href="https://drive.google.com/file/d/14Ht4iWE_lF5SMBcDPjjLCBTUUi-v7-SR/view"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img src={mock07} className="zoom" alt="thumbnail" width="100%" />
-          </a>
-          <a
-            href="https://drive.google.com/file/d/14Ht4iWE_lF5SMBcDPjjLCBTUUi-v7-SR/view"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-link-title"
-          >
-            <h2>SeeBeyond for visually challenged</h2>
-          </a>
-          <p>
-            Built an image captioning evaluator for visually impaired using VizWiz (39K+ images)
-            dataset, fine-tuned BLIP-2 and LLaVA, and evaluated with BLEU, ROUGE, METEOR, and
-            cosine similarity. It adapts on the fly and provides accurate image-to-text translation.
-            Skills: BLIP2, LLaVA, React, OCR
-          </p>
-        </div>
-
-        {/* ========== Moodify Market ========== */}
-        <div className="project">
-          <a
-            href="https://devpost.com/software/moodify-market?ref_content=my-projects-tab&ref_feature=my_projects"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img src={mock06} className="zoom" alt="thumbnail" width="100%" />
-          </a>
-          <a
-            href="https://devpost.com/software/moodify-market?ref_content=my-projects-tab&ref_feature=my_projects"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-link-title"
-          >
-            <h2>Moodify Market</h2>
-          </a>
-          <p>
-            Built a Next.js + Node.js web app integrating Spotify API for real-time mood-based
-            music curation with MongoDB as a backend. Skills: Blockchain, Next.js, Node.js,
-            MongoDB, Crypto, Spotify API, DAIN, Metaplex
-          </p>
-        </div>
-
-        {/* ========== Anti-Infiltration ========== */}
-        <div className="project">
-          <a
-            href="https://devpost.com/software/he-4"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img src={mock05} className="zoom" alt="thumbnail" width="100%" />
-          </a>
-          <a
-            href="https://devpost.com/software/he-4"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-link-title"
-          >
-            <h2>Anti-Infiltration Obstacle System</h2>
-          </a>
-          <p>
-            Designed a real-time border surveillance system, trained YOLO with OpenCV for
-            human/animal/object detection, obstacle classification, and suspicious activity
-            alerts across borders. Skills: OpenCV, YOLO, Python
-          </p>
-        </div>
-
       </div>
-    </div>
+    </section>
   );
 }
 

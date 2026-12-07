@@ -1,106 +1,75 @@
 import React from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import {
+  faGithub,
+  faInstagram,
+  faLinkedinIn,
+  faXTwitter,
+} from "@fortawesome/free-brands-svg-icons";
+import CopyCommand from "./CopyCommand";
+import { links } from "../data/portfolio";
 import "../assets/styles/Contact.scss";
 
-import GitHubIcon from "@mui/icons-material/GitHub";
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import EmailIcon from "@mui/icons-material/Email";
-import InstagramIcon from "@mui/icons-material/Instagram";
+const socials = [
+  { label: "Email", href: `mailto:${links.email}?subject=Let%27s%20Connect&body=Hi%20Anika,`, icon: faEnvelope },
+  { label: "LinkedIn", href: links.linkedin, icon: faLinkedinIn },
+  { label: "GitHub", href: links.github, icon: faGithub },
+  { label: "Instagram", href: links.instagram, icon: faInstagram },
+  { label: "X", href: links.x, icon: faXTwitter },
+];
 
 function Contact() {
   return (
-    <div id="contact">
-      <div className="items-container simple-contact">
+    <section className="section contact" id="contact" aria-label="Contact">
+      <div className="wrap">
+        <div className="contact-card card spot reveal">
+          <div className="contact-glow" aria-hidden="true" />
+          <div className="contact-inner">
+            <span className="eyebrow"><span className="idx">06</span> Contact</span>
+            <h2 className="contact-title contact-code">
+              <span className="tok-fn">console</span>
+              <span className="tok-p">.</span>
+              <span className="tok-fn">log</span>
+              <span className="tok-p">(</span>
+              <span className="tok-str">
+                "Model confidence: <span className="tok-num">0.99</span> that we should work together. My inbox is
+                always open.{" "}
+                <a href={`mailto:${links.email}?subject=Let%27s%20Connect&body=Hi%20Anika,`}>{links.email}</a>"
+              </span>
+              <span className="tok-p">)</span>
+              <span className="tok-caret" aria-hidden="true" />
+            </h2>
+            <p className="contact-open">
+              Open to full-time <strong>Software Engineer</strong>, <strong>Machine Learning Engineer</strong>,{" "}
+              <strong>AI Engineer</strong> and <strong>Data Engineer</strong> roles in the United States.
+            </p>
 
-        {/* Heading */}
-        <h1 className="section-heading">Let&apos;s Connect</h1>
+            <div className="contact-ctas">
+              <a className="btn btn-primary magnetic" href={links.calendly} target="_blank" rel="noreferrer">
+                Book a 1:1 on Calendly
+              </a>
+              <CopyCommand command="mail" value={links.email} />
+            </div>
 
-        {/* Tagline */}
-        <p className="contact-simple-text">
-          Let&apos;s build something meaningful together — explore ideas, collaborate, or simply connect 🚀
-        </p>
-
-        {/* Calendly CTA */}
-        <a
-          href="https://calendly.com/anikaver-usc/let-s-connect"
-          target="_blank"
-          rel="noreferrer"
-          className="calendly-link"
-        >
-          <span className="cal-icon">📅</span>
-          <span>Book a 1:1 on Calendly</span>
-        </a>
-
-        {/* Social icons */}
-        <div className="simple-icons-grid">
-
-          {/* Email */}
-          <a
-            href="mailto:anikaver@usc.edu?subject=Let%27s%20Connect&body=Hi%20Anika,"
-            className="icon-circle email"
-            aria-label="Email"
-          >
-            <EmailIcon />
-          </a>
-
-          {/* LinkedIn */}
-          <a
-            href="https://www.linkedin.com/in/anika-verma/"
-            target="_blank"
-            rel="noreferrer"
-            className="icon-circle linkedin"
-            aria-label="LinkedIn"
-          >
-            <LinkedInIcon />
-          </a>
-
-          {/* GitHub */}
-          <a
-            href="https://github.com/anika0102"
-            target="_blank"
-            rel="noreferrer"
-            className="icon-circle github"
-            aria-label="GitHub"
-          >
-            <GitHubIcon />
-          </a>
-
-          {/* Instagram */}
-          <a
-            href="https://www.instagram.com/an.ika_._"
-            target="_blank"
-            rel="noreferrer"
-            className="icon-circle instagram"
-            aria-label="Instagram"
-          >
-            <InstagramIcon />
-          </a>
-
-          {/* X */}
-          <a
-            href="https://x.com/12anikaverma00?s=11"
-            target="_blank"
-            rel="noreferrer"
-            className="icon-circle x-icon"
-            aria-label="X"
-          >
-            <span>X</span>
-          </a>
-
-          {/* Snapchat */}
-          <a
-            href="https://snapchat.com/t/fP2CKyE8"
-            target="_blank"
-            rel="noreferrer"
-            className="icon-circle snapchat"
-            aria-label="Snapchat"
-          >
-            <span>SC</span>
-          </a>
-
+            <div className="contact-socials">
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target={s.label === "Email" ? undefined : "_blank"}
+                  rel="noreferrer"
+                  aria-label={s.label}
+                  title={s.label}
+                >
+                  <FontAwesomeIcon icon={s.icon} />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
-
       </div>
-    </div>
+    </section>
   );
 }
 
