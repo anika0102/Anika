@@ -1,3 +1,5 @@
+import { track } from "./analytics";
+
 export function toast(message: string) {
   window.dispatchEvent(new CustomEvent("app:toast", { detail: message }));
 }
@@ -16,6 +18,7 @@ export async function copyText(text: string, message = "Copied to clipboard") {
     ta.remove();
   }
   toast(message);
+  track("copy-email");
 }
 
 export const prefersReducedMotion = () =>

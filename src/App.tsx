@@ -12,6 +12,7 @@ import {
   Footer,
   AvatarChat,
 } from "./components";
+import { initAnalytics, track } from "./analytics";
 import "./index.scss";
 
 function App() {
@@ -20,6 +21,19 @@ function App() {
 
   const openPalette = useCallback(() => setPaletteOpen(true), []);
   const closePalette = useCallback(() => setPaletteOpen(false), []);
+
+  // Visitor stats + counts of outbound clicks (LinkedIn, GitHub, Calendly, email…)
+  useEffect(() => {
+    initAnalytics();
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a) return;
+      if (a.protocol === "mailto:") track("click-email");
+      else if (a.host && a.host !== window.location.host) track(`click-${a.host.replace(/^www\./, "")}`);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   // ⌘K / Ctrl+K opens the command menu
   useEffect(() => {

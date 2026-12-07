@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { experience, extras, links, marquee, projects } from "../data/portfolio";
+import { track } from "../analytics";
 import "../assets/styles/AvatarChat.scss";
 
 /*
@@ -296,6 +297,7 @@ function AvatarChat() {
   const openNova = useCallback(() => {
     setOpen(true);
     say(GREETING);
+    track("nova-open");
   }, [say]);
 
   const close = useCallback(() => {
@@ -349,6 +351,7 @@ function AvatarChat() {
     if (!question || typing) return;
     synth?.cancel();
     setMsgs((m) => [...m, { from: "me", text: question }]);
+    track("nova-question");
     setInput("");
     setTyping(true);
     setTimeout(() => {

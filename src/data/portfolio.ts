@@ -29,6 +29,12 @@ export const links = {
   source: "https://github.com/anika0102/Anika",
 };
 
+// Visitor stats (private dashboard, nothing shown on the site).
+// Put your GoatCounter code here, e.g. "anika0102" for anika0102.goatcounter.com. Empty = off.
+export const analytics = {
+  goatcounter: "",
+};
+
 export const navItems: [string, string][] = [
   ["How I work", "how-i-work"],
   ["Experience", "experience"],
