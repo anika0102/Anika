@@ -11,7 +11,7 @@ const STEP_MS = 110;
 const TYPE_MS = 24;
 const HOLD_MS = 7000;
 const ROW_H = 46;
-const ROW_H_COMPACT = 30; // phones: problems move into a grid above, the network gets the full width
+const ROW_H_COMPACT = 40; // phones: a narrow name column, names may wrap to two lines
 const COMPACT = "(max-width: 760px)";
 const W = 300;
 const H = 70;
@@ -154,7 +154,7 @@ function TrainingLab() {
                   role="tab"
                   aria-selected={i === idx}
                   className={i === idx ? "active" : ""}
-                  style={compact ? undefined : { height: ROW_H }}
+                  style={{ height: rowH }}
                   onClick={() => select(i)}
                 >
                   <span className="l">{r.label}</span>
@@ -171,7 +171,6 @@ function TrainingLab() {
                 released={released}
                 running={inView && !framing}
                 rowH={rowH}
-                labelWires={!compact}
                 outPad={58}
                 hideOutput
                 onSelect={select}
