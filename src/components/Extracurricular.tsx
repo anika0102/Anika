@@ -8,6 +8,16 @@ const CYCLES = Math.max(2, Math.floor(26 / lensPhotos.length));
 const TILES = CYCLES * lensPhotos.length;
 const tiles = Array.from({ length: TILES }, (_, i) => i % lensPhotos.length);
 
+// Below this width the title sits above a flat 3D carousel instead of inside the ring.
+const STACKED = "(max-width: 900px)";
+
+// fewer tiles on smaller screens so photos don't pile up (still whole cycles)
+const tileCount = () => {
+  if (window.matchMedia(STACKED).matches) return lensPhotos.length;
+  if (window.innerWidth < 1300) return Math.min(TILES, 2 * lensPhotos.length);
+  return TILES;
+};
+
 /* ------------------------------------------------------------------ */
 /* Lightbox: full, uncropped photo with its story                      */
 /* ------------------------------------------------------------------ */
@@ -90,24 +100,49 @@ export function Lenses() {
     let downTile = -1;
     let rx = 500;
     let ry = 220;
+    let n = TILES;
+    let stacked = false;
 
     const measure = () => {
       const r = stage.getBoundingClientRect();
-      rx = Math.min(r.width * 0.45, 620);
-      ry = r.height * 0.39;
+      stacked = window.matchMedia(STACKED).matches;
+      n = tileCount();
+      if (stacked) {
+        // a flat ellipse below the title: front photos large, back photos small and dim
+        rx = r.width * 0.37;
+        ry = r.height * 0.17;
+      } else {
+        rx = Math.min(r.width * 0.45, 620);
+        ry = r.height * 0.39;
+      }
     };
 
     const place = () => {
       for (let i = 0; i < TILES; i++) {
         const el = tileRefs.current[i];
         if (!el) continue;
-        const a = base + (i / TILES) * Math.PI * 2;
+        if (i >= n) {
+          el.style.display = "none";
+          continue;
+        }
+        el.style.display = "";
+        const a = base + (i / n) * Math.PI * 2;
         const c = Math.cos(a);
         const s = Math.sin(a);
-        el.style.transform =
-          `translate3d(${(c * rx).toFixed(1)}px, ${(s * ry).toFixed(1)}px, 0) ` +
-          `rotateY(${(s * 74).toFixed(1)}deg) rotateZ(${(c * s * -14).toFixed(1)}deg) translate(-50%, -50%)`;
-        el.style.zIndex = String(Math.round((1 - Math.abs(s)) * 10));
+        if (stacked) {
+          const d = (s + 1) / 2; // 0 = back (top), 1 = front (bottom)
+          el.style.transform =
+            `translate3d(${(c * rx).toFixed(1)}px, ${(s * ry).toFixed(1)}px, 0) ` +
+            `rotateY(${(-c * 48).toFixed(1)}deg) scale(${(0.6 + 0.45 * d).toFixed(3)}) translate(-50%, -50%)`;
+          el.style.zIndex = String(Math.round(d * 20));
+          el.style.opacity = (0.35 + 0.65 * d).toFixed(2);
+        } else {
+          el.style.transform =
+            `translate3d(${(c * rx).toFixed(1)}px, ${(s * ry).toFixed(1)}px, 0) ` +
+            `rotateY(${(s * 74).toFixed(1)}deg) rotateZ(${(c * s * -14).toFixed(1)}deg) translate(-50%, -50%)`;
+          el.style.zIndex = String(Math.round((1 - Math.abs(s)) * 10));
+          el.style.opacity = "";
+        }
       }
     };
 
@@ -215,15 +250,18 @@ export function Lenses() {
             </button>
           ))}
         </div>
+      </div>
 
-        <div className="lens-center reveal">
-          <span className="eyebrow"><span className="idx">02</span> Beyond the code</span>
-          <h2 className="section-title" id="lenses-title">
-            Exploring the world through different <span className="serif accent">lenses.</span>
-          </h2>
-          <p>Hackathons, conferences, mentoring and dance: the people and places that shape how I build.</p>
-          <span className="lens-hint">drag to spin ⟲ · click a photo</span>
-        </div>
+      <div className="lens-center reveal">
+        <span className="eyebrow"><span className="idx">02</span> Beyond the code</span>
+        <h2 className="section-title" id="lenses-title">
+          Exploring the world through different <span className="serif accent">lenses.</span>
+        </h2>
+        <p>Hackathons, conferences, mentoring and dance: the people and places that shape how I build.</p>
+        <span className="lens-hint">
+          <span className="mouse">drag to spin ⟲ · click a photo</span>
+          <span className="touch">swipe to spin ⟲ · tap a photo</span>
+        </span>
       </div>
 
       {open !== null && <Lightbox index={open} onClose={close} onStep={step} />}
@@ -240,7 +278,7 @@ function Extracurricular() {
     <section className="section beyond" id="beyond" aria-labelledby="beyond-title">
       <div className="wrap">
         <div className="section-head reveal">
-          <span className="eyebrow"><span className="idx">05</span> Hackathons &amp; community</span>
+          <span className="eyebrow"><span className="idx">03</span> Achievements &amp; community</span>
           <h2 className="section-title" id="beyond-title">
             Wins, conferences &amp; <span className="serif accent">community.</span>
           </h2>

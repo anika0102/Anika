@@ -11,6 +11,8 @@ const STEP_MS = 110;
 const TYPE_MS = 24;
 const HOLD_MS = 7000;
 const ROW_H = 46;
+const ROW_H_COMPACT = 30; // phones: problems become a chip row, the network gets the full width
+const COMPACT = "(max-width: 760px)";
 const W = 300;
 const H = 70;
 
@@ -51,7 +53,25 @@ function TrainingLab() {
   const [epoch, setEpoch] = useState(reduce ? EPOCHS : 0);
   const [inView, setInView] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [compact, setCompact] = useState(() => window.matchMedia(COMPACT).matches);
   const ref = useRef<HTMLDivElement>(null);
+  const chipsRef = useRef<HTMLDivElement>(null);
+  const rowH = compact ? ROW_H_COMPACT : ROW_H;
+
+  useEffect(() => {
+    const mq = window.matchMedia(COMPACT);
+    const on = () => setCompact(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+
+  // keep the active problem chip in view on phones (scrolls the row only, never the page)
+  useEffect(() => {
+    const row = chipsRef.current;
+    if (!compact || !row) return;
+    const chip = row.children[idx] as HTMLElement | undefined;
+    if (chip) row.scrollTo({ left: chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2, behavior: "smooth" });
+  }, [idx, compact]);
 
   const run = runs[idx];
   const q = run.question;
@@ -135,14 +155,14 @@ function TrainingLab() {
           </div>
 
           <div className="lab-body">
-            <div className="lab-inputs" role="tablist" aria-label="Choose a problem">
+            <div className="lab-inputs" role="tablist" aria-label="Choose a problem" ref={chipsRef}>
               {runs.map((r, i) => (
                 <button
                   key={r.id}
                   role="tab"
                   aria-selected={i === idx}
                   className={i === idx ? "active" : ""}
-                  style={{ height: ROW_H }}
+                  style={compact ? undefined : { height: ROW_H }}
                   onClick={() => select(i)}
                 >
                   <span className="l">{r.label}</span>
@@ -158,7 +178,7 @@ function TrainingLab() {
                 active={idx}
                 released={released}
                 running={inView && !framing}
-                rowH={ROW_H}
+                rowH={rowH}
                 outPad={58}
                 hideOutput
                 onSelect={select}

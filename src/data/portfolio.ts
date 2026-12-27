@@ -37,9 +37,9 @@ export const analytics = {
 
 export const navItems: [string, string][] = [
   ["How I work", "how-i-work"],
-  ["Experience", "experience"],
+  ["Achievements", "beyond"],
   ["Projects", "projects"],
-  ["Hackathons", "beyond"],
+  ["Experience", "experience"],
   ["Contact", "contact"],
 ];
 
@@ -57,7 +57,7 @@ export const roles = [
 export const intro = {
   tagline: "An engineer by profession, a problem solver by instinct, and a curious builder at heart.",
   lede:
-    "I am Anika, a University of Southern California Computer Science graduate (Class of 2026) working across software, data and AI, turning ambiguous problems into measurable, shipped solutions.",
+    "Hi, I’m **Anika Verma**, a Computer Science graduate from the **University of Southern California (Class of 2026)**. I work at the intersection of software engineering, data, and AI, turning complex problems into intelligent systems that deliver measurable impact.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -84,7 +84,6 @@ export type Experience = {
   summary: string;
   highlights: { value: string; label: string }[];
   bullets: { text: string; tracks: Track[] }[]; // **bold** marks key terms
-  tags: string[];
 };
 
 export const experience: Experience[] = [
@@ -110,7 +109,11 @@ export const experience: Experience[] = [
         tracks: ["ml", "data", "swe"],
       },
       {
-        text: "Designing an **agentic CI/CD pipeline** (GitHub Actions, AWS SAM, **Amazon Bedrock**) with **LLM-assisted code reviews**.",
+        text: "Optimized a **computer vision** pipeline for video by migrating model inference to **ONNX Runtime**, enabling faster, more portable deployment without retraining the ML model.",
+        tracks: ["ml", "swe"],
+      },
+      {
+        text: "Shipped a **CI/CD pipeline** in production with **GitHub Actions**, **AWS SAM** and **Amazon Bedrock**.",
         tracks: ["swe", "ml"],
       },
       {
@@ -118,7 +121,6 @@ export const experience: Experience[] = [
         tracks: ["swe"],
       },
     ],
-    tags: ["Python", "SageMaker", "PySpark", "S3", "DynamoDB", "AWS SAM", "Amazon Bedrock"],
   },
   {
     company: "iMogul AI",
@@ -147,7 +149,6 @@ export const experience: Experience[] = [
         tracks: ["ml", "data"],
       },
     ],
-    tags: ["RAG", "FAISS", "Embeddings", "Transformers", "Python"],
   },
   {
     company: "eBay × USC",
@@ -176,25 +177,24 @@ export const experience: Experience[] = [
         tracks: ["swe"],
       },
     ],
-    tags: ["JanusGraph", "FoundationDB", "Gremlin", "Distributed systems", "Benchmarking"],
   },
   {
     company: "HighRadius",
     logo: logoHighRadius,
-    role: "Associate Consultant 2",
-    team: "Order-to-Cash FinTech",
+    role: "Forward Deployed Engineer",
+    team: "Order-to-Cash FinTech · Customer Engagement",
     start: "2022-12",
     end: "2024-06",
     location: "Hyderabad, India",
-    summary: "Production fintech systems for enterprise order-to-cash workflows.",
+    summary: "Customer-facing engineer deploying and tuning order-to-cash fintech systems for global enterprise clients.",
     highlights: [
       { value: "12×", label: "faster · 3 min → 15 s" },
-      { value: "+42%", label: "app throughput" },
+      { value: "10+", label: "global client engagements" },
       { value: "50+", label: "modules shipped" },
     ],
     bullets: [
       {
-        text: "Cut processing time **3 min → 15 s** through **SQL** and workflow optimization (**Spot Award**).",
+        text: "Reduced payment processing time **3 min → 15 s** through **SQL** and payment workflow optimization (**Spot Award**).",
         tracks: ["swe", "data"],
       },
       {
@@ -202,15 +202,14 @@ export const experience: Experience[] = [
         tracks: ["swe"],
       },
       {
-        text: "Cut query **latency 30%** with an **AWS** (EC2, RDS, S3) pipeline and index tuning.",
+        text: "Reduced query **latency 30%** with an **AWS** (EC2, RDS, S3) pipeline and collaborated with **10+ global clients**.",
         tracks: ["data", "swe"],
       },
       {
-        text: "Shipped **50+ modules** via **CI/CD**; **Python/MySQL** rules automated invoicing, cutting manual work **95%**.",
+        text: "Shipped **50+ modules** via **CI/CD**; **Python/MySQL** rules automated invoicing, reducing manual work **95%**.",
         tracks: ["swe"],
       },
     ],
-    tags: ["Python", "Java", "SQL", "MySQL", "AWS", "CI/CD"],
   },
 ];
 

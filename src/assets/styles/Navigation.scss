@@ -247,3 +247,19 @@
     }
   }
 }
+
+// small Android phones (≈360px): keep brand, Nova and menu on one line
+@media (max-width: 400px) {
+  .nav-name span {
+    display: none;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .nav-nova {
+    padding: 0 10px 0 5px;
+    gap: 6px;
+  }
+}

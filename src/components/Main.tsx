@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import Typewriter from "typewriter-effect";
 import CopyCommand from "./CopyCommand";
+import { rich } from "./rich";
 import { intro, links, marquee, projects, roles } from "../data/portfolio";
 import portrait from "../assets/images/anika-portrait.jpg";
 import "../assets/styles/Main.scss";
@@ -59,7 +60,7 @@ function Main() {
           </p>
 
           <p className="hero-lede reveal" data-delay="2">
-            {intro.lede}
+            {rich(intro.lede)}
           </p>
 
           <div className="hero-ctas reveal" data-delay="3">

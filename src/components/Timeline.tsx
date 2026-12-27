@@ -1,4 +1,5 @@
-import React, { Fragment, useState } from "react";
+import React, { useState } from "react";
+import { rich } from "./rich";
 import { experience, Track, tracks } from "../data/portfolio";
 import "../assets/styles/Timeline.scss";
 
@@ -27,10 +28,6 @@ const duration = (start: string, end?: string) => {
   return [yrs && `${yrs} yr${yrs > 1 ? "s" : ""}`, mos && `${mos} mo${mos > 1 ? "s" : ""}`].filter(Boolean).join(" ");
 };
 
-// "**bold**" → <strong>
-const rich = (text: string) =>
-  text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : <Fragment key={i}>{part}</Fragment>));
-
 function Timeline() {
   const [lens, setLens] = useState<"all" | Track>("all");
 
@@ -39,7 +36,7 @@ function Timeline() {
       <div className="wrap">
         <div className="section-head split reveal">
           <div className="section-head" style={{ margin: 0 }}>
-            <span className="eyebrow"><span className="idx">03</span> Experience</span>
+            <span className="eyebrow"><span className="idx">05</span> Experience</span>
             <h2 className="section-title" id="xp-title">
               Where I've <span className="serif accent">shipped</span> things.
             </h2>
@@ -105,11 +102,6 @@ function Timeline() {
                           </li>
                         ))}
                       </ul>
-                      <div className="tags">
-                        {job.tags.map((t) => (
-                          <span className="tag" key={t}>{t}</span>
-                        ))}
-                      </div>
                     </div>
 
                     <div className="xp-highlights">

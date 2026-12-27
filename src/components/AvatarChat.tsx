@@ -16,7 +16,7 @@ type Intent = { keys: string[]; reply: () => Reply };
 
 export const NOVA_OPEN = "nova:open";
 const GREETING =
-  "Hey there, I am Nova! Ask me anything about Anika. If there's something I don't know, I will let Anika know to connect with you directly.";
+  "Hi there, I am Nova, Anika's AI agent! Ask me anything about Anika. If there's something I don't know, I will let Anika know to connect with you directly.";
 
 /* ---------------- animated avatar ---------------- */
 
@@ -97,7 +97,7 @@ const companyKeys: Record<string, string[]> = {
   Presaige: ["presaige", "current", "currently", "now", "sagemaker", "pyspark"],
   "iMogul AI": ["imogul", "rag", "screenplay", "screenplays", "faiss", "retrieval"],
   "eBay × USC": ["ebay", "graph", "janusgraph", "foundationdb", "research"],
-  HighRadius: ["highradius", "fintech", "finance", "consultant", "consulting"],
+  HighRadius: ["highradius", "fintech", "finance", "forward deployed", "fde", "client", "clients", "customer"],
 };
 
 const projectKeys: Record<string, string[]> = {
@@ -118,7 +118,7 @@ const intents: Intent[] = [
       const [b1, b2] = x.bullets.map((b) => plain(b.text));
       const when = x.end ? `was a ${x.role}` : `is currently a ${x.role}`;
       return {
-        text: `Anika ${when} at ${x.company}, on ${x.team} (${dates(x.start, x.end)}). There she ${lowerFirst(b1)}${
+        text: `Anika ${when} at ${x.company}, working on ${x.team.replace(/ · /g, " and ")} (${dates(x.start, x.end)}). There she ${lowerFirst(b1)}${
           b2 ? ` She also ${lowerFirst(b2)}` : ""
         }`,
         links: [{ label: "See experience", href: "#experience" }],
@@ -181,7 +181,7 @@ const intents: Intent[] = [
         .filter((x) => x.highlight)
         .map((x) => `${x.title} (${x.badge})`)
         .join(" and ")}. She also earned a Spot Award at HighRadius and USC Viterbi's Best Mentor award.`,
-      links: [{ label: "See hackathons", href: "#beyond" }],
+      links: [{ label: "See achievements", href: "#beyond" }],
     }),
   },
   {
@@ -212,12 +212,12 @@ const intents: Intent[] = [
   // broad intents last, so specific topics win ties
   {
     keys: ["hi", "hello", "hey", "yo", "hiya", "namaste"],
-    reply: () => ({ text: "Hi! 👋 I'm Nova. You can ask me about Anika's work, projects, hackathons, or how to reach her." }),
+    reply: () => ({ text: "Hi there! 👋 I'm Nova, Anika's AI agent. You can ask me about her work, projects, achievements, or how to reach her." }),
   },
   {
     keys: ["who", "about", "introduce", "background", "summary", "anika"],
     reply: () => ({
-      text: "Anika is a recent University of Southern California Computer Science graduate (Class of 2026) who works across software, data and AI, turning ambiguous problems into measurable, shipped solutions. She's an engineer by profession, a problem solver by instinct, and a curious builder at heart.",
+      text: "Anika Verma is a recent Computer Science graduate from the University of Southern California (Class of 2026). She works at the intersection of software engineering, data, and AI, turning complex problems into intelligent systems that deliver measurable impact.",
     }),
   },
   {
@@ -263,7 +263,7 @@ function answer(q: string): Reply {
   };
 }
 
-const suggestions = ["What is Anika working on now?", "Top projects", "Hackathon wins", "Tech stack", "How can I reach her?"];
+const suggestions = ["Top projects", "Achievements", "Tech stack", "How can I reach her?"];
 
 /* ---------------- widget ---------------- */
 

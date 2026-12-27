@@ -177,9 +177,9 @@ function App() {
         <Main />
         <TrainingLab />
         <Lenses />
-        <Timeline />
-        <Project />
         <ExtraCurricular />
+        <Project />
+        <Timeline />
         <Contact />
       </main>
       <Footer />
