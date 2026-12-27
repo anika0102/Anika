@@ -72,7 +72,7 @@ function NeuralCanvas({ inputs, active, released, running = true, rowH, outPad =
       pulses = [];
       layerStart.length = 0;
 
-      const padL = 10;
+      const padL = 18; // room for the active input's glow
       const padR = outPad;
       const padY = 16;
       LAYERS.forEach((count, li) => {
