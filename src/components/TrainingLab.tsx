@@ -171,6 +171,7 @@ function TrainingLab() {
                 released={released}
                 running={inView && !framing}
                 rowH={rowH}
+                labelWires={!compact}
                 outPad={58}
                 hideOutput
                 onSelect={select}

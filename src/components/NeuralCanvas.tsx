@@ -17,16 +17,27 @@ type Props = {
   rowH: number;
   outPad?: number; // right padding: where the output node sits
   hideOutput?: boolean; // let an HTML element (the orb) stand in for the output node
+  labelWires?: boolean; // draw wires in from the labels on the left (off when labels live elsewhere)
   onSelect?: (i: number) => void;
 };
 
 const dist = (a: { x: number; y: number }, b: { x: number; y: number }) =>
   Math.hypot(a.x - b.x, a.y - b.y);
 
-function NeuralCanvas({ inputs, active, released, running = true, rowH, outPad = 16, hideOutput = false, onSelect }: Props) {
+function NeuralCanvas({
+  inputs,
+  active,
+  released,
+  running = true,
+  rowH,
+  outPad = 16,
+  hideOutput = false,
+  labelWires = true,
+  onSelect,
+}: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const state = useRef({ active, released, running, onSelect });
-  state.current = { active, released, running, onSelect };
+  const state = useRef({ active, released, running, labelWires, onSelect });
+  state.current = { active, released, running, labelWires, onSelect };
 
   useEffect(() => {
     const canvas = ref.current;
@@ -116,11 +127,11 @@ function NeuralCanvas({ inputs, active, released, running = true, rowH, outPad =
     };
 
     const draw = () => {
-      const { active: act, released: rel } = state.current;
+      const { active: act, released: rel, labelWires: wires } = state.current;
       ctx.clearRect(0, 0, w, h);
 
       // input wires coming in from the labels
-      for (let i = 0; i < inputs; i++) {
+      for (let i = 0; wires && i < inputs; i++) {
         const n = nodes[i];
         ctx.strokeStyle = i === act ? `rgba(${A},0.75)` : `rgba(${F},0.1)`;
         ctx.lineWidth = i === act ? 1.4 : 1;
