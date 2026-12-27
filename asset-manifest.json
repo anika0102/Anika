@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/Anika/static/css/main.79e12fa8.css",
-    "main.js": "/Anika/static/js/main.6aade2ee.js",
+    "main.css": "/Anika/static/css/main.5fb4ee39.css",
+    "main.js": "/Anika/static/js/main.5c113b15.js",
     "static/js/453.2635129e.chunk.js": "/Anika/static/js/453.2635129e.chunk.js",
     "static/media/mock06.png": "/Anika/static/media/mock06.80dc3ce5fde91e2644d6.png",
     "static/media/mock13.jpeg": "/Anika/static/media/mock13.db0ae1fd9fa9f060f051.jpeg",
@@ -24,12 +24,12 @@
     "static/media/usc-viterbi.png": "/Anika/static/media/usc-viterbi.4ea4e93b72dfb7ad1863.png",
     "static/media/presaige.png": "/Anika/static/media/presaige.06a7492bab255093b8bc.png",
     "index.html": "/Anika/index.html",
-    "main.79e12fa8.css.map": "/Anika/static/css/main.79e12fa8.css.map",
-    "main.6aade2ee.js.map": "/Anika/static/js/main.6aade2ee.js.map",
+    "main.5fb4ee39.css.map": "/Anika/static/css/main.5fb4ee39.css.map",
+    "main.5c113b15.js.map": "/Anika/static/js/main.5c113b15.js.map",
     "453.2635129e.chunk.js.map": "/Anika/static/js/453.2635129e.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.79e12fa8.css",
-    "static/js/main.6aade2ee.js"
+    "static/css/main.5fb4ee39.css",
+    "static/js/main.5c113b15.js"
   ]
 }
